@@ -69,7 +69,7 @@ public class AnthropicWireTests
     [Fact]
     public void Request_with_optional_fields_writes_snake_case_keys()
         => AssertJson(
-            """{"model":"m","messages":[],"max_tokens":1024,"stream":false,"tool_choice":{"type":"auto","disable_parallel_tool_use":true},"stop_sequences":["END"],"temperature":0.5,"top_p":0.9,"top_k":40}""",
+            """{"model":"m","messages":[],"max_tokens":1024,"stream":false,"tool_choice":{"type":"auto","disable_parallel_tool_use":true},"stop_sequences":["END"],"temperature":0.5,"top_p":0.9,"top_k":40,"cache_control":{"type":"ephemeral"}}""",
             new AnthropicRequest
             {
                 Model         = "m",
@@ -78,6 +78,7 @@ public class AnthropicWireTests
                 Temperature   = 0.5f,
                 TopP          = 0.9f,
                 TopK          = 40,
+                CacheControl  = Parse("""{"type":"ephemeral"}"""),
             },
             AnthropicJsonContext.Default.AnthropicRequest);
 

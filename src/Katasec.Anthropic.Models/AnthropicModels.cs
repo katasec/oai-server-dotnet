@@ -61,6 +61,10 @@ public sealed class AnthropicRequest
     [JsonPropertyName("output_config")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public JsonElement? OutputConfig { get; set; }
+
+    [JsonPropertyName("cache_control")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public JsonElement? CacheControl { get; set; }
 }
 
 public sealed class AnthropicToolChoice
